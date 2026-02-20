@@ -1,0 +1,24 @@
+{
+  "agent_name": "Slack Notification Agent",
+  "agent_id": "6998afd72487dbb79e800722",
+  "description": "Sends real-time Slack notifications for lead replies, engagement tier changes, follow-up reminders, and campaign milestones",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "notification_status": "string",
+    "channel": "string",
+    "message_sent": "string",
+    "event_type": "string",
+    "event_details": "string",
+    "timestamp": "string"
+  },
+  "example_response": {
+    "notification_status": "sample string",
+    "channel": "sample string",
+    "message_sent": "sample string",
+    "event_type": "sample string",
+    "event_details": "sample string",
+    "timestamp": "sample string"
+  }
+}

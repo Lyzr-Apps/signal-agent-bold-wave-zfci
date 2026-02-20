@@ -1,0 +1,78 @@
+{
+  "agent_name": "Lead Campaign Manager",
+  "agent_id": "6998af88e93837bc5486e14a",
+  "description": "Coordinates lead research and email sequence generation; aggregates enriched lead profiles with personalized multi-touch drafts for user review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "campaign_name": "string",
+    "leads": [
+      {
+        "company_name": "string",
+        "company_overview": "string",
+        "signal_type": "string",
+        "signal_details": "string",
+        "funding_stage": "string",
+        "funding_amount": "string",
+        "industry": "string",
+        "company_size": "string",
+        "tech_stack": [
+          "string"
+        ],
+        "key_contact_name": "string",
+        "key_contact_title": "string",
+        "key_contact_email": "string",
+        "recent_news": "string",
+        "research_summary": "string",
+        "location": "string",
+        "email_sequence": [
+          {
+            "touchpoint_number": "string",
+            "subject_line": "string",
+            "email_body": "string",
+            "send_day": "string",
+            "purpose": "string"
+          }
+        ]
+      }
+    ],
+    "total_leads": "string",
+    "campaign_summary": "string"
+  },
+  "example_response": {
+    "campaign_name": "sample string",
+    "leads": [
+      {
+        "company_name": "sample string",
+        "company_overview": "sample string",
+        "signal_type": "sample string",
+        "signal_details": "sample string",
+        "funding_stage": "sample string",
+        "funding_amount": "sample string",
+        "industry": "sample string",
+        "company_size": "sample string",
+        "tech_stack": [
+          "sample string"
+        ],
+        "key_contact_name": "sample string",
+        "key_contact_title": "sample string",
+        "key_contact_email": "sample string",
+        "recent_news": "sample string",
+        "research_summary": "sample string",
+        "location": "sample string",
+        "email_sequence": [
+          {
+            "touchpoint_number": "sample string",
+            "subject_line": "sample string",
+            "email_body": "sample string",
+            "send_day": "sample string",
+            "purpose": "sample string"
+          }
+        ]
+      }
+    ],
+    "total_leads": "sample string",
+    "campaign_summary": "sample string"
+  }
+}

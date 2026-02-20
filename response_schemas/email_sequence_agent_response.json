@@ -1,0 +1,44 @@
+{
+  "agent_name": "Email Sequence Agent",
+  "agent_id": "6998af752487dbb79e800716",
+  "description": "Crafts deeply personalized 5+ touchpoint email sequences per lead using research data",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sequences": [
+      {
+        "lead_company": "string",
+        "lead_contact": "string",
+        "touchpoints": [
+          {
+            "touchpoint_number": "string",
+            "subject_line": "string",
+            "email_body": "string",
+            "send_day": "string",
+            "purpose": "string"
+          }
+        ]
+      }
+    ],
+    "campaign_summary": "string"
+  },
+  "example_response": {
+    "email_sequences": [
+      {
+        "lead_company": "TechVenture Inc.",
+        "lead_contact": "Jane Smith",
+        "touchpoints": [
+          {
+            "touchpoint_number": "1",
+            "subject_line": "Congrats on the Series A, Jane!",
+            "email_body": "Hi Jane, saw the news about TechVenture's $15M raise...",
+            "send_day": "Day 1",
+            "purpose": "Congratulatory intro with value proposition"
+          }
+        ]
+      }
+    ],
+    "campaign_summary": "Generated 5-touchpoint sequences for 7 leads"
+  }
+}

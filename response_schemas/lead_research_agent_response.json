@@ -1,0 +1,54 @@
+{
+  "agent_name": "Lead Research Agent",
+  "agent_id": "6998af752487dbb79e800714",
+  "description": "Discovers and enriches leads from Crunchbase funding signals, Product Hunt launches, and LinkedIn job postings; compiles tech stack, recent content, and company context",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "leads": [
+      {
+        "company_name": "string",
+        "company_overview": "string",
+        "signal_type": "string",
+        "signal_details": "string",
+        "funding_stage": "string",
+        "funding_amount": "string",
+        "industry": "string",
+        "company_size": "string",
+        "tech_stack": ["string"],
+        "key_contact_name": "string",
+        "key_contact_title": "string",
+        "key_contact_email": "string",
+        "recent_news": "string",
+        "research_summary": "string",
+        "location": "string"
+      }
+    ],
+    "search_summary": "string",
+    "total_leads_found": "string"
+  },
+  "example_response": {
+    "leads": [
+      {
+        "company_name": "TechVenture Inc.",
+        "company_overview": "AI-powered supply chain platform",
+        "signal_type": "Funding Announcement",
+        "signal_details": "Raised $15M Series A led by Sequoia Capital",
+        "funding_stage": "Series A",
+        "funding_amount": "$15M",
+        "industry": "Supply Chain / Logistics",
+        "company_size": "50-100",
+        "tech_stack": ["React", "Python", "AWS", "PostgreSQL"],
+        "key_contact_name": "Jane Smith",
+        "key_contact_title": "VP of Engineering",
+        "key_contact_email": "jane@techventure.io",
+        "recent_news": "Launched new AI forecasting module in Q1 2026",
+        "research_summary": "High-growth SaaS company with recent funding, expanding engineering team",
+        "location": "San Francisco, CA"
+      }
+    ],
+    "search_summary": "Found 7 high-quality leads matching SaaS B2B criteria with recent funding signals",
+    "total_leads_found": "7"
+  }
+}

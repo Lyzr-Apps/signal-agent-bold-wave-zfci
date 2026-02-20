@@ -1,0 +1,54 @@
+{
+  "agent_name": "Lead Engagement Tracker Agent",
+  "agent_id": "6998afd77b29284c7156aefa",
+  "description": "Fetches email responses/engagement data from Gmail, categorizes leads into Hot/Warm/Cold tiers, and generates recommended next actions per lead",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "engagement_summary": "string",
+    "total_leads_tracked": "string",
+    "hot_leads_count": "string",
+    "warm_leads_count": "string",
+    "cold_leads_count": "string",
+    "leads": [
+      {
+        "company_name": "string",
+        "contact_name": "string",
+        "contact_email": "string",
+        "tier": "string",
+        "last_engagement_date": "string",
+        "engagement_details": "string",
+        "emails_sent": "string",
+        "emails_opened": "string",
+        "replies_received": "string",
+        "recommended_action": "string",
+        "action_priority": "string"
+      }
+    ],
+    "next_check_at": "string"
+  },
+  "example_response": {
+    "engagement_summary": "sample string",
+    "total_leads_tracked": "sample string",
+    "hot_leads_count": "sample string",
+    "warm_leads_count": "sample string",
+    "cold_leads_count": "sample string",
+    "leads": [
+      {
+        "company_name": "sample string",
+        "contact_name": "sample string",
+        "contact_email": "sample string",
+        "tier": "sample string",
+        "last_engagement_date": "sample string",
+        "engagement_details": "sample string",
+        "emails_sent": "sample string",
+        "emails_opened": "sample string",
+        "replies_received": "sample string",
+        "recommended_action": "sample string",
+        "action_priority": "sample string"
+      }
+    ],
+    "next_check_at": "sample string"
+  }
+}

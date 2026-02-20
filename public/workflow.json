@@ -1,0 +1,76 @@
+{
+  "workflow_name": "LeadFlow AI - Automated Sales Outreach Engine",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Targeting Criteria",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Lead Campaign Manager",
+      "nodeCategory": "agent",
+      "agent_id": "6998af88e93837bc5486e14a"
+    },
+    {
+      "id": "research_agent",
+      "type": "Agent",
+      "label": "Lead Research Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6998af752487dbb79e800714"
+    },
+    {
+      "id": "email_sequence_agent",
+      "type": "Agent",
+      "label": "Email Sequence Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6998af752487dbb79e800716"
+    },
+    {
+      "id": "email_delivery_agent",
+      "type": "Agent",
+      "label": "Email Delivery Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6998afd6bb87584b31590fec"
+    },
+    {
+      "id": "tracker_agent",
+      "type": "Agent",
+      "label": "Lead Engagement Tracker Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6998afd77b29284c7156aefa"
+    },
+    {
+      "id": "slack_agent",
+      "type": "Agent",
+      "label": "Slack Notification Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6998afd72487dbb79e800722"
+    },
+    {
+      "id": "scheduler_node",
+      "type": "Agent",
+      "label": "Scheduled: Every 6 Hours",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Campaign Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "research_agent" },
+    { "source": "manager_agent", "target": "email_sequence_agent" },
+    { "source": "manager_agent", "target": "email_delivery_agent" },
+    { "source": "email_delivery_agent", "target": "tracker_agent" },
+    { "source": "tracker_agent", "target": "slack_agent" },
+    { "source": "tracker_agent", "target": "scheduler_node" },
+    { "source": "manager_agent", "target": "output_node" },
+    { "source": "slack_agent", "target": "output_node" }
+  ]
+}

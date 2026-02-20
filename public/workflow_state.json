@@ -1,0 +1,102 @@
+{
+  "workflow_name": "LeadFlow AI - Automated Sales Outreach Engine",
+  "agents": {
+    "lead_research_agent": {
+      "agent_id": "6998af752487dbb79e800714",
+      "name": "Lead Research Agent",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "tools": [],
+      "role_in_workflow": "Discovers and enriches leads from web signals"
+    },
+    "email_sequence_agent": {
+      "agent_id": "6998af752487dbb79e800716",
+      "name": "Email Sequence Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "role_in_workflow": "Crafts personalized 5-touchpoint email sequences"
+    },
+    "lead_campaign_manager": {
+      "agent_id": "6998af88e93837bc5486e14a",
+      "name": "Lead Campaign Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "managed_agents": [
+        "6998af752487dbb79e800714",
+        "6998af752487dbb79e800716"
+      ],
+      "role_in_workflow": "Coordinates lead research and email sequence generation"
+    },
+    "email_delivery_agent": {
+      "agent_id": "6998afd6bb87584b31590fec",
+      "name": "Email Delivery Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "actions": ["GMAIL_SEND_EMAIL"]
+        }
+      ],
+      "role_in_workflow": "Sends approved email sequences via Gmail"
+    },
+    "lead_engagement_tracker_agent": {
+      "agent_id": "6998afd77b29284c7156aefa",
+      "name": "Lead Engagement Tracker Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "actions": ["GMAIL_FETCH_EMAILS"]
+        }
+      ],
+      "role_in_workflow": "Tracks email engagement and categorizes leads by tier"
+    },
+    "slack_notification_agent": {
+      "agent_id": "6998afd72487dbb79e800722",
+      "name": "Slack Notification Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "actions": ["SLACK_CHAT_POST_MESSAGE"]
+        }
+      ],
+      "role_in_workflow": "Sends real-time Slack alerts for engagement events"
+    }
+  },
+  "schedules": {
+    "engagement_tracker_schedule": {
+      "schedule_id": "6998afdf399dfadeac37d342",
+      "agent_id": "6998afd77b29284c7156aefa",
+      "agent_name": "Lead Engagement Tracker Agent",
+      "cron_expression": "0 */6 * * *",
+      "timezone": "America/New_York",
+      "message": "Fetch latest email engagement data from Gmail, categorize all leads by engagement tier (Hot/Warm/Cold), and generate recommended next actions for each lead.",
+      "is_active": true,
+      "next_run_time": "2026-02-20T18:00:00-05:00"
+    }
+  },
+  "primary_agent_id": "6998af88e93837bc5486e14a",
+  "all_agent_ids": [
+    "6998af752487dbb79e800714",
+    "6998af752487dbb79e800716",
+    "6998af88e93837bc5486e14a",
+    "6998afd6bb87584b31590fec",
+    "6998afd77b29284c7156aefa",
+    "6998afd72487dbb79e800722"
+  ]
+}
